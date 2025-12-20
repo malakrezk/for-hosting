@@ -1,0 +1,36 @@
+services:
+  # Python Backend
+  - type: web
+    name: helpinghand-backend
+    env: python
+    region: ohio
+    plan: free
+    rootDir: helpinghand-backend
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn helpinghand.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.0
+      - key: SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: 4
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: "*"
+    autoDeploy: false
+
+  # React Frontend
+  - type: web
+    name: helpinghand-frontend
+    env: static
+    region: ohio
+    plan: free
+    rootDir: helpinghand-frontend
+    buildCommand: "npm install && npm run build"
+    staticPublishPath: "./build"
+    envVars:
+      - key: NODE_VERSION
+        value: 18.17.0
+    autoDeploy: false
